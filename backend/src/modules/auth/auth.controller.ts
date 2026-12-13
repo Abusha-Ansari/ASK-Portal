@@ -1,0 +1,1 @@
+﻿// Placeholder: auth request handlers
