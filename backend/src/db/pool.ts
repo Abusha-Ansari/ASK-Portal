@@ -15,7 +15,8 @@ export async function checkDatabaseConnection(): Promise<boolean> {
   try {
     await pool.query('SELECT 1');
     return true;
-  } catch {
+  } catch (err) {
+    console.error('Database connection failed:', err instanceof Error ? err.message : err);
     return false;
   }
 }

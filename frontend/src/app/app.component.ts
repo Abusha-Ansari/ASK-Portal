@@ -36,8 +36,13 @@ export class AppComponent implements OnInit {
         this.loading.set(false);
       },
       error: (err) => {
-        this.health.set(null);
-        this.error.set(err?.message ?? 'Unable to reach backend API.');
+        if (err?.error && typeof err.error === 'object' && 'database' in err.error) {
+          this.health.set(err.error as HealthResponse);
+          this.error.set(null);
+        } else {
+          this.health.set(null);
+          this.error.set(err?.message ?? 'Unable to reach backend API.');
+        }
         this.loading.set(false);
       },
     });

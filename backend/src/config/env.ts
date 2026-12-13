@@ -4,7 +4,7 @@ dotenv.config();
 
 const databaseUrl =
   process.env.DATABASE_URL ??
-  'postgresql://postgres:postgres@localhost:5432/ask_db';
+  'postgresql://postgres:postgres@localhost:5435/ask_db';
 
 const sslEnabled =
   process.env.DATABASE_SSL === 'true' ||
